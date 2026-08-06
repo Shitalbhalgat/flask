@@ -1,0 +1,540 @@
+
+
+Step 1: Prepare Your Flask Project
+Your project should look something like this:
+
+FlaskProject/
+│
+├── app.py
+├── requirements.txt
+├── Procfile
+├── runtime.txt      (optional)
+├── .gitignore
+│
+├── templates/
+├── static/
+│
+└── config.py
+Step 2: Install Required Packages
+In your project folder run:
+
+pip freeze > requirements.txt
+Make sure requirements include:
+
+Flask
+gunicorn
+mysql-connector-python
+If not:
+
+pip install gunicorn
+pip install mysql-connector-python
+Again run
+
+pip freeze > requirements.txt
+Step 3: Create Procfile
+Create a file named
+
+Procfile
+No extension.
+
+Contents:
+
+web: gunicorn app:app
+If your main file is
+
+main.py
+then
+
+web: gunicorn main:app
+Step 4: Use Environment Variables
+Instead of writing
+
+host="localhost"
+write
+
+import os
+
+host=os.getenv("MYSQLHOST")
+user=os.getenv("MYSQLUSER")
+password=os.getenv("MYSQLPASSWORD")
+database=os.getenv("MYSQLDATABASE")
+port=os.getenv("MYSQLPORT")
+Connection:
+
+import mysql.connector
+
+conn=mysql.connector.connect(
+    host=host,
+    user=user,
+    password=password,
+    database=database,
+    port=port
+)
+Step 5: Push Project to GitHub
+Initialize git
+
+git init
+git add .
+git commit -m "First Commit"
+Create GitHub repository.
+
+Push project.
+
+Step 6: Create Railway Project
+Login Railway
+
+New Project
+
+Deploy from GitHub
+
+Select repository
+
+Railway starts deploying.
+
+Step 7: Add MySQL Database
+Inside Railway
+
+New
+↓
+
+Database
+
+↓
+
+MySQL
+Railway creates
+
+MYSQLHOST
+
+MYSQLPORT
+
+MYSQLUSER
+
+MYSQLPASSWORD
+
+MYSQLDATABASE
+
+automatically.
+
+Step 8: Import Existing MySQL Data
+Suppose your XAMPP database is
+
+college
+Export
+Open phpMyAdmin
+
+Select database
+
+Export
+
+Choose
+
+SQL
+Download
+
+college.sql
+Import into Railway
+Open Railway MySQL
+
+Open
+
+Connect
+Copy
+
+Host
+Port
+Username
+Password
+Database
+Now use either
+
+MySQL Workbench
+Create connection using Railway credentials.
+
+Then
+
+Server
+↓
+
+Data Import
+
+↓
+
+college.sql
+Start Import.
+
+Or use command prompt
+
+mysql -h HOST -P PORT -u USER -p DATABASE < college.sql
+Enter Railway password.
+
+Entire database gets uploaded.
+
+Step 9: Set Variables
+In Railway
+
+Variables
+Ensure these exist:
+
+MYSQLHOST
+MYSQLPORT
+MYSQLUSER
+MYSQLPASSWORD
+MYSQLDATABASE
+Step 10: Deploy Again
+Railway automatically redeploys.
+
+If not
+
+Deployments
+
+↓
+
+Redeploy
+Step 11: Open Website
+Click
+
+Generate Domain
+You'll get
+
+https://yourproject.up.railway.app
+Your Flask website is live.
+
+If Your Project Sends Email
+If you're using
+
+smtplib
+or
+
+Flask-Mail
+don't hard-code your credentials. Store them as environment variables:
+
+EMAIL_USER
+EMAIL_PASSWORD
+Example:
+
+import os
+
+EMAIL = os.getenv("EMAIL_USER")
+PASSWORD = os.getenv("EMAIL_PASSWORD")
+Then add those variables in Railway under Variables.
+
+Common Problems
+Problem	Solution
+Error 500	Check Railway deployment logs for the traceback.
+Module not found	Regenerate requirements.txt with pip freeze > requirements.txt.
+MySQL connection refused	Verify you're using Railway's MYSQLHOST, MYSQLPORT, MYSQLUSER, MYSQLPASSWORD, and MYSQLDATABASE values instead of localhost.
+Templates not found	Make sure the templates/ folder is committed to GitHub.
+Static files not loading	Verify the static/ folder is present and referenced correctly with url_for('static', filename='...').
+App won't start	Ensure the Procfile points to the correct Flask application object (for example, web: gunicorn app:app).
+Since you're using XAMPP + phpMyAdmin, the easiest migration path is:
+Develop locally with XAMPP.
+
+Export the database as a .sql file from phpMyAdmin.
+
+Create a MySQL database on Railway.
+
+Import the .sql file into the Railway database using MySQL Workbench or the MySQL command-line client.
+
+Update your Flask app to use Railway's database environment variables.
+
+Push the project to GitHub and let Railway deploy it.
+
+
+Deployment Flow
++----------------+
+| Flask Project  |
+| (XAMPP MySQL)  |
++-------+--------+
+        |
+        v
++----------------+
+| Export Database|
+| phpMyAdmin SQL |
++-------+--------+
+        |
+        v
++----------------+
+| Upload Project |
+| to GitHub      |
++-------+--------+
+        |
+        v
++----------------+
+| Railway        |
+| Deploy GitHub  |
++-------+--------+
+        |
+        +------------------+
+        |                  |
+        v                  v
++---------------+   +----------------+
+| Add MySQL DB  |   | Generate Domain|
++-------+-------+   +----------------+
+        |
+        v
++----------------------+
+| Import SQL Database  |
++----------------------+
+        |
+        v
++----------------------+
+| Website Live         |
++----------------------+
+Step 1 – Project Structure
+Your project should look like:
+
+FlaskProject
+│
+├── app.py
+├── requirements.txt
+├── Procfile
+├── .gitignore
+├── templates/
+├── static/
+└── uploads/
+Step 2 – Test Locally
+Start XAMPP.
+
+Ensure:
+
+✔ Apache Running
+
+✔ MySQL Running
+
+Run
+
+python app.py
+Open
+
+http://127.0.0.1:5000
+Everything should work before deployment.
+
+Step 3 – Export Database
+Open browser
+
+http://localhost/phpmyadmin
+You will see something similar to:
+
+------------------------------------
+phpMyAdmin
+
+Databases
+
+college
+
+employees
+
+library
+
+shopping
+
+------------------------------------
+Click your database.
+
+Example:
+
+college
+Now click
+
+Export
+Select
+
+Quick
+
+SQL
+Click
+
+Go
+It downloads
+
+college.sql
+Step 4 – Prepare Flask Project
+Create
+
+requirements.txt
+Run
+
+pip freeze > requirements.txt
+Create
+
+Procfile
+Contents
+
+web: gunicorn app:app
+Install gunicorn
+
+pip install gunicorn
+Update requirements again
+
+pip freeze > requirements.txt
+Step 5 – Upload to GitHub
+Open terminal
+
+git init
+git add .
+git commit -m "First Commit"
+Create a GitHub repository and push your code:
+
+git remote add origin https://github.com/USERNAME/FlaskProject.git
+git branch -M main
+git push -u origin main
+Your GitHub repository should contain all project files except those ignored by .gitignore.
+
+Step 6 – Login to Railway
+Open Railway.
+
+Dashboard
+
++--------------------------------+
+
+New Project
+
+Recent Projects
+
+Account
+
++--------------------------------+
+Click
+
+New Project
+Step 7 – Deploy from GitHub
+You'll see options similar to:
+
+Deploy from GitHub
+
+Blank Project
+
+Template
+
+Database
+Choose
+
+Deploy from GitHub
+Authorize GitHub if prompted.
+
+Select your repository.
+
+FlaskProject
+Railway begins deployment.
+
+Step 8 – Add MySQL Database
+Inside the project
+
+Click
+
+New
+Choose
+
+Database
+
+↓
+
+MySQL
+Railway creates a MySQL service.
+
+Step 9 – View Database Credentials
+Open the MySQL service.
+
+Go to
+
+Variables
+You'll see values similar to:
+
+MYSQLHOST
+
+MYSQLPORT
+
+MYSQLUSER
+
+MYSQLPASSWORD
+
+MYSQLDATABASE
+Do not change them.
+
+Step 10 – Update Flask Connection
+Replace:
+
+host="localhost"
+with:
+
+import os
+import mysql.connector
+
+conn = mysql.connector.connect(
+    host=os.getenv("MYSQLHOST"),
+    user=os.getenv("MYSQLUSER"),
+    password=os.getenv("MYSQLPASSWORD"),
+    database=os.getenv("MYSQLDATABASE"),
+    port=int(os.getenv("MYSQLPORT"))
+)
+Commit and push these changes to GitHub so Railway redeploys automatically.
+
+Step 11 – Import Existing Database
+Option A – MySQL Workbench (Recommended)
+Install MySQL Workbench.
+
+Create a new connection.
+
+Enter:
+
+Host
+
+Port
+
+Username
+
+Password
+using Railway's values.
+
+Open
+
+Server
+
+↓
+
+Data Import
+Choose
+
+college.sql
+Click
+
+Start Import
+All tables and data will be uploaded.
+
+Option B – Command Prompt
+mysql -h HOST -P PORT -u USER -p DATABASE < college.sql
+Enter Railway password when prompted.
+
+Step 12 – Redeploy
+Whenever you push changes to GitHub:
+
+git add .
+git commit -m "Update"
+git push
+Railway automatically redeploys.
+
+You can also trigger a redeploy from the Railway dashboard if needed.
+
+Step 13 – Generate Public URL
+Open your web service.
+
+Go to
+
+Settings
+
+↓
+
+Networking
+
+↓
+
+Generate Domain
+You'll receive a URL similar to:
+
+https://yourproject.up.railway.app
+Open it to test your application.
+
+Step 14 – Verify Everything
+Check:
+
