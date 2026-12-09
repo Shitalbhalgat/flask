@@ -1,0 +1,79 @@
+1. Create project folder
+Open VS Code terminal:
+mkdir labtrack
+cd labtrack
+
+
+2. Create virtual environment
+python -m venv venv
+
+
+Activate it on Windows:
+venv\Scripts\activate
+
+
+3. Install required packages
+pip install Flask Flask-SQLAlchemy Flask-Migrate psycopg2-binary python-dotenv
+
+
+4. Create requirements.txt
+pip freeze > requirements.txt
+
+
+5. Create folder structure
+Create the following structure:
+labtrack/
+│
+├── venv/
+│
+├── app/
+│   ├── __init__.py
+│   ├── extensions.py
+│   │
+│   ├── auth/
+│   │   └── __init__.py
+│   │
+│   ├── equipment/
+│   │   └── __init__.py
+│   │
+│   ├── reservation/
+│   │   └── __init__.py
+│   │
+│   ├── maintenance/
+│   │   └── __init__.py
+│   │
+│   ├── department/
+│   │   └── __init__.py
+│   │
+│   ├── vendor/
+│   │   └── __init__.py
+│   │
+│   ├── templates/
+│   └── static/
+│
+├── instance/
+│
+├── config.py
+├── run.py
+├── .env
+├── .gitignore
+└── requirements.txt
+
+
+6. Create .gitignore
+venv/
+__pycache__/
+*.pyc
+.env
+instance/
+
+
+7. Create .env
+SECRET_KEY=secret-key
+
+DB_USER=postgres
+DB_PASSWORD=database_password
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=labtrack
+
