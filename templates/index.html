@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LABTRACK | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="logo">LAB<span>TRACK</span></div>
+
+            <p>Laboratory Management System</p>
+
+            <div class="menu-title">Main Menu</div>
+
+            <a href="{{ url_for('main.index') }}" class="active">
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('equipment.equipment_list') }}">
+                <span>Equipment</span>
+            </a>
+
+            <a href="{{ url_for('department.department_home') }}">
+                <span>Departments</span>
+            </a>
+
+            <a href="{{ url_for('vendor.vendor_home') }}">
+                <span>Vendors</span>
+            </a>
+
+            <div class="menu-title">Operations</div>
+
+            <a href="{{ url_for('reservation.reservation_home') }}">
+                <span>Reservations</span>
+            </a>
+
+            <a href="{{ url_for('maintenance.maintenance_home') }}">
+                <span>Maintenance</span>
+            </a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <h3>Dashboard</h3>
+
+                <div class="admin">
+                    Administrator
+                </div>
+
+            </header>
+
+            <!-- Dashboard Content -->
+
+            <section class="content">
+
+                <div class="welcome">
+
+                    <h1>Welcome to LABTRACK</h1>
+
+                    <p>
+                        Manage your laboratory equipment,
+                        departments and operations.
+                    </p>
+
+                </div>
+                <!-- Statistics -->
+                <div class="stats">
+                    <div class="stat-card">
+                        <p>Total Equipment</p>
+                        <h2>--</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Total Departments</p>
+                        <h2>--</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Vendors</p>
+                        <h2>--</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Modules -->
+
+                <h2 class="section-title">Management Modules</h2>
+
+                <div class="modules">
+
+                    <a href="{{ url_for('equipment.equipment_list') }}" class="module-card">
+
+                        <div class="module-icon"></div>
+
+                        <h3>Equipment Management</h3>
+
+                        <p>
+                            Add, view, update and manage laboratory equipment.
+                        </p>
+
+                    </a>
+
+
+                    <a href="{{ url_for('department.department_home') }}" class="module-card">
+
+                        <div class="module-icon"></div>
+
+                        <h3>Department Management</h3>
+                        <p>
+                            Manage departments and their information.
+                        </p>
+                    </a>
+
+
+                    <a href="{{ url_for('vendor.vendor_home') }}" class="module-card">
+
+                        <div class="module-icon"></div>
+
+                        <h3>Vendor Management</h3>
+
+                        <p>
+                            Maintain vendor and service contract details.
+                        </p>
+
+                    </a>
+
+
+                    <a href="{{ url_for('reservation.reservation_home') }}" class="module-card">
+
+                        <div class="module-icon"></div>
+
+                        <h3>Reservations</h3>
+
+                        <p>
+                            Manage equipment booking requests.
+                        </p>
+
+                    </a>
+
+
+                    <a href="{{ url_for('maintenance.maintenance_home') }}" class="module-card">
+
+                        <div class="module-icon"></div>
+                    <h3>Maintenance</h3>
+                        <p>
+                            Track equipment servicing and maintenance.
+                        </p>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
