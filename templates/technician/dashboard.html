@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Technician Dashboard - LABTRACK</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <h2>LABTRACK</h2>
+
+            <a href="{{ url_for('technician.dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="#">Equipment</a>
+            <a href="#">Maintenance Records</a>
+            <a href="#">Reservations</a>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <h3>Technician Dashboard</h3>
+
+                <div>
+                    Welcome, {{ session.get('username') }}
+
+                    <form method="POST" action="{{ url_for('auth.logout') }}">
+                        <button type="submit">Logout</button>
+                    </form>
+                </div>
+
+            </header>
+
+            <section class="content">
+
+                <h2>Dashboard Overview</h2>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>Total Equipment</h3>
+                        <h1>{{ total_equipment }}</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Maintenance Records</h3>
+                        <h1>{{ total_maintenance }}</h1>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Upcoming Maintenance (30 Days)</h3>
+                        <h1>{{ upcoming_maintenance }}</h1>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
