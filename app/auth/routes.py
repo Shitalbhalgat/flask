@@ -28,7 +28,7 @@ def login():
             session["role"] = user.role
 
             if user.role == "Admin":
-                return redirect(url_for("admin.dashboard"))
+                return redirect(url_for("main.index"))
 
             elif user.role == "Technician":
                 return redirect(url_for("technician.dashboard"))
