@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Researcher Dashboard - LABTRACK</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2>LABTRACK</h2>
+
+            <ul>
+                <li><a href="{{ url_for('researcher.dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('equipment.equipment_list') }}">Equipment</a></li>
+            </ul>
+
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                <button type="submit">Logout</button>
+            </form>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>Researcher Dashboard</h2>
+                <span>Welcome, {{ session.get('username') }}</span>
+            </header>
+
+            <section class="content">
+
+                <h2>Dashboard Overview</h2>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>Total Equipment</h3>
+                        <p>{{ total_equipment }}</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>My Reservations</h3>
+                        <p>{{ total_reservations }}</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Pending Requests</h3>
+                        <p>{{ pending_reservations }}</p>
+                    </div>
+
+                </div>
+
+                <h2>Recent Reservations</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Equipment</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for reservation in recent_reservations %}
+                        <tr>
+                            <td>{{ reservation.reservation_id }}</td>
+                            <td>{{ reservation.equipment.name }}</td>
+                            <td>{{ reservation.scheduled_start }}</td>
+                            <td>{{ reservation.scheduled_end }}</td>
+                            <td>{{ reservation.status }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5">No reservations found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
