@@ -88,3 +88,105 @@ def register():
 def logout():
     session.clear()
     return redirect(url_for("auth.login"))
+@auth_bp.route("/users")
+def users():
+
+    if session.get("role") != "Admin":
+        return "Access Denied", 403
+
+    stmt = db.select(User).order_by(User.user_id)
+
+    users = db.session.scalars(stmt).all()
+
+    return render_template("auth/users.html", users=users)
+
+# Edit user route
+@auth_bp.route("/edit/<int:user_id>", methods=["GET", "POST"])
+def edit_user(user_id):
+
+    if session.get("role") != "Admin":
+        return "Access Denied", 403
+
+    user = db.session.get(User, user_id)
+
+    if not user:
+        return "User Not Found", 404
+
+    if request.method == "POST":
+
+        user.u_name = request.form.get("u_name")
+        username = request.form.get("username")
+        role = request.form.get("role")
+        department_id = request.form.get("department_id")
+        password = request.form.get("password")
+
+        if not user.u_name or not username or not role:
+            flash("Required fields cannot be empty.")
+            return redirect(url_for("auth.edit_user", user_id=user_id))
+
+        if role not in ["Admin", "Technician", "Researcher"]:
+            flash("Invalid role.")
+            return redirect(url_for("auth.edit_user", user_id=user_id))
+
+        # Check duplicate username
+        stmt = db.select(User).where(User.username == username, User.user_id != user_id)
+
+        if db.session.scalars(stmt).first():
+            flash("Username already exists.")
+            return redirect(url_for("auth.edit_user", user_id=user_id))
+
+        if department_id:
+            try:
+                department_id = int(department_id)
+            except ValueError:
+                flash("Invalid department.")
+                return redirect(url_for("auth.edit_user", user_id=user_id))
+
+            if not db.session.get(Department, department_id):
+                flash("Department does not exist.")
+                return redirect(url_for("auth.edit_user", user_id=user_id))
+        else:
+            department_id = None
+
+        user.username = username
+        user.role = role
+        user.department_id = department_id
+
+        # Change password only if entered
+        if password:
+            user.password_hash = generate_password_hash(password)
+
+        db.session.commit()
+
+        flash("User updated successfully!")
+
+        return redirect(url_for("auth.users"))
+
+    stmt = db.select(Department).order_by(Department.department_name)
+    departments = db.session.scalars(stmt).all()
+
+    return render_template( "auth/edit_user.html",user=user,departments=departments)
+
+# delete user route
+@auth_bp.route("/delete/<int:user_id>", methods=["POST"])
+def delete_user(user_id):
+
+    if session.get("role") != "Admin":
+        return "Access Denied", 403
+
+    user = db.session.get(User, user_id)
+
+    if not user:
+        return "User Not Found", 404
+
+    # Prevent Admin from deleting their own account
+    if user.user_id == session.get("user_id"):
+        flash("You cannot delete your own account.")
+        return redirect(url_for("auth.users"))
+
+    db.session.delete(user)
+    db.session.commit()
+
+    flash("User deleted successfully!")
+
+    return redirect(url_for("auth.users"))
