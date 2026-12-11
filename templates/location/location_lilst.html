@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Location Management | LABTRACK</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Location Management</h2>
+
+        <a href="{{ url_for('location.add_location') }}">
+            <button type="button">+ Add Location</button>
+        </a>
+
+        <br><br>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <p class="alert {{ category }}">{{ message }}</p>
+        {% endfor %}
+        {% endwith %}
+
+        <table border="1" width="100%" cellpadding="10">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Building</th>
+                    <th>Room No.</th>
+                    <th>Shelf / Bench</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for location in locations %}
+
+                <tr>
+                    <td>{{ location.location_id }}</td>
+
+                    <td>{{ location.building }}</td>
+
+                    <td>{{ location.room_no or '-' }}</td>
+
+                    <td>{{ location.shelf_bench or '-' }}</td>
+
+                    <td>
+                        {{ location.department.department_name if location.department else '-' }}
+                    </td>
+
+                    <td>
+
+                        <a href="{{ url_for('location.edit_location', lid=location.location_id) }}">
+                            Edit
+                        </a>
+
+                        <form method="POST" action="{{ url_for('location.delete_location', lid=location.location_id) }}"
+                            style="display:inline;"
+                            onsubmit="return confirm('Are you sure you want to delete this location?');">
+
+                            <button type="submit">Delete</button>
+
+                        </form>
+
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6">No locations found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>
