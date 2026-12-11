@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Departments | LABTRACK</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Department Management</h2>
+
+        <a href="{{ url_for('department.add_department') }}">
+            <button type="button">+ Add Department</button>
+        </a>
+
+        <br><br>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <p class="alert {{ category }}">{{ message }}</p>
+        {% endfor %}
+        {% endwith %}
+
+        <table border="1" width="100%" cellpadding="10">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Department Name</th>
+                    <th>Cost Center</th>
+                    <th>Head PI</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for department in departments %}
+
+                <tr>
+                    <td>{{ department.department_id }}</td>
+
+                    <td>{{ department.department_name }}</td>
+
+                    <td>{{ department.cost_center or '-' }}</td>
+
+                    <td>{{ department.head_pi or '-' }}</td>
+
+                    <td>
+                        <a href="{{ url_for('department.edit_department', did=department.department_id) }}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                            action="{{ url_for('department.delete_department', did=department.department_id) }}"
+                            style="display:inline;"
+                            onsubmit="return confirm('Are you sure you want to delete this department?');">
+
+                            <button type="submit">Delete</button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5">No departments found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>
