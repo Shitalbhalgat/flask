@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Location | LABTRACK</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>
+            {% if location %}
+            Edit Location
+            {% else %}
+            Add Location
+            {% endif %}
+        </h2>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Building Name</label>
+
+                <input type="text" name="building" value="{{ location.building if location else '' }}"
+                    placeholder="Enter building name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Room Number</label>
+
+                <input type="text" name="room_no" value="{{ location.room_no if location else '' }}"
+                    placeholder="Enter room number">
+            </div>
+
+            <div class="form-group">
+                <label>Shelf / Bench</label>
+
+                <input type="text" name="shelf_bench" value="{{ location.shelf_bench if location else '' }}"
+                    placeholder="Enter shelf or bench number">
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+
+                <select name="department_id">
+
+                    <option value="">Select Department</option>
+
+                    {% for department in departments %}
+
+                    <option value="{{ department.department_id }}" {% if location and
+                        location.department_id==department.department_id %} selected {% endif %}>
+
+                        {{ department.department_name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <button type="submit">
+                {% if location %}
+                Update Location
+                {% else %}
+                Add Location
+                {% endif %}
+            </button>
+
+            <a href="{{ url_for('location.location_list') }}">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
